@@ -1,0 +1,54 @@
+{% extends "base.html" %}
+
+{% block lab %}Расчётно-графическое задание{% endblock %}
+
+{% block main %}
+    <h1>Список заказов</h1>
+
+    {% if error %}
+        <div class="error">{{ error }}</div>
+    {% endif %}
+
+    {% for order in orders %}
+        <h2>Заказ № {{ order['id'] }} — {{ order['status'] }}</h2>
+        <p>Дата: {{ order['created_at'].strftime('%d.%m.%Y %H:%M') }}</p>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Артикул</th>
+                    <th>Название</th>
+                    <th>Количество</th>
+                    <th>Статус</th>
+                    <th>Действие</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                {% for item in order['items'] %}
+                    <tr>
+                        <td>{{ item['article'] }}</td>
+                        <td>{{ item['name'] }}</td>
+                        <td>{{ item['quantity'] }}</td>
+                        <td>
+                            {% if item['paid'] %}
+                                Оплачен
+                            {% else %}
+                                Неоплачен
+                            {% endif %}
+                        </td>
+                        <td>
+                            {% if not item['paid'] %}
+                                <form action="/rgz/orders/pay/{{ order['id'] }}/{{ item['product_id'] }}" method="post">
+                                    <button type="submit">Отметить оплату</button>
+                                </form>
+                            {% endif %}
+                        </td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    {% else %}
+        <p>Заказов пока нет.</p>
+    {% endfor %}
+{% endblock %}

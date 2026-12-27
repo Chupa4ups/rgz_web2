@@ -1,0 +1,65 @@
+{% extends "base.html" %}
+
+{% block lab %}Расчётно-графическое задание{% endblock %}
+
+{% block main %}
+    <h1>Список товаров</h1>
+
+    {% if error %}
+        <div class="error">{{ error }}</div>
+    {% endif %}
+
+    <p><a href="/rgz/add">Добавить товар на склад</a></p>
+
+    <table>
+        <thead>
+            <tr>
+                <th>Артикул</th>
+                <th>Название</th>
+                <th>Количество на складе</th>
+                <th>Доступно для заказа</th>
+                <th>Добавление в накладную</th>
+                <th>Действие</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            {% for product in products %}
+                <tr>
+                    <td>{{ product['article'] }}</td>
+                    <td>{{ product['name'] }}</td>
+                    <td>{{ product['quantity'] }}</td>
+                    <td>{{ product['available'] }}</td>
+                    <td>
+                        {% if product['available'] > 0 %}
+                            <form action="/rgz/cart/add/{{ product['id'] }}" method="post" style="display: inline;">
+                                <input type="number" name="quantity" min="1" max="{{ product['available'] }}" value="1">
+                                <button type="submit">Добавить</button>
+                            </form>
+                        {% else %}
+                            Нет доступных товаров
+                        {% endif %}
+                    </td>
+                    <td>
+                        <form action="/rgz/delete/{{ product['id'] }}" method="post"
+                              onsubmit="return confirm('Удалить товар?');">
+                            <button type="submit">Удалить</button>
+                        </form>
+                    </td>
+                </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+
+    {% if not products %}
+        <p>На складе нет товаров.</p>
+    {% endif %}
+
+    <p>Страница {{ page }} из {{ pages }}</p>
+    {% if page > 1 %}
+        <a href="/rgz/?page={{ page-1 }}">Предыдущие</a>
+    {% endif %}
+    {% if page < pages %}
+        <a href="/rgz/?page={{ page+1 }}">Следующие</a>
+    {% endif %}
+{% endblock %}

@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Крюков Василий. {% block lab %}{% endblock %}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='rgz/main.css') }}">
+    {% block script %}{% endblock %}
+</head>
+<body>
+    <header>
+        WEB-программирование, часть 2. {{ self.lab() }}
+        {% if session.get('login') %}
+            <br>
+            <a href="/rgz/">Товары</a>
+            <a href="/rgz/cart">Накладная</a>
+            <a href="/rgz/orders">Заказы</a>
+            <a href="/rgz/account">Аккаунт ({{ session['login'] }})</a>
+            <form method="post" action="/rgz/logout" style="display: inline;">
+                <button type="submit">Выйти</button>
+            </form>
+        {% endif %}
+    </header>
+
+    <main>
+        {% block main %}{% endblock %}
+    </main>
+
+    <footer>
+        &copy; Крюков Василий Александрович, ФБИ-41, 3 курс, 2026
+    </footer>
+</body>
+</html>

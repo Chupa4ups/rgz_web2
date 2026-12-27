@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+
+{% block lab %}Расчётно-графическое задание{% endblock %}
+
+{% block main %}
+    <h1>Аккаунт</h1>
+
+    <p>Логин: {{ session['login'] }}</p>
+    <h2>Удаление аккаунта</h2>
+
+    {% if error %}
+        <div class="error">{{ error }}</div>
+    {% endif %}
+
+    <form method="post" onsubmit="return confirm('Удалить аккаунт?');">
+        <div>
+            <label>
+                Пароль: <input type="password" name="password" maxlength="128">
+            </label>
+        </div>
+
+        <button type="submit">Удалить аккаунт</button>
+    </form>
+{% endblock %}
